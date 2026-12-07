@@ -9,8 +9,6 @@ name: Generate playlist manually
 # Use Docker, the CLI, the GUI, or external object storage for frequent or scheduled runs.
 
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
 
 permissions:
