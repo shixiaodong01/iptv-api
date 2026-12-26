@@ -1,0 +1,20 @@
+name: Monthly playlist refresh
+
+# 每月自动触发一次主采集工作流（北京时间每月 1 日 04:00，即 UTC 每月 1 日 20:00）
+on:
+  schedule:
+    - cron: '0 20 1 * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch main playlist generation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST             -H "Accept: application/vnd.github+json"             /repos/${{ github.repository }}/actions/workflows/main.yml/dispatches             -f ref=master
